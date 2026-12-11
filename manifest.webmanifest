@@ -1,0 +1,17 @@
+{
+  "name": "MASTER KM - Precificação de Deslocamento",
+  "short_name": "MASTER KM",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d151e",
+  "theme_color": "#101923",
+  "description": "Calculadora de custo e preço por quilômetro da MASTER Soluções.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

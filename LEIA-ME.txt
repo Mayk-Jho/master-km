@@ -1,0 +1,19 @@
+MASTER KM — pacote do aplicativo
+
+CONTEÚDO
+- index.html: aplicativo e calculadora
+- manifest.webmanifest: configuração de instalação
+- sw.js: cache para uso offline após a primeira abertura
+- icon.svg: ícone provisório com letra M (não substitui a logo oficial)
+
+COMO INSTALAR NO IPHONE
+1. Publique todos os arquivos desta pasta em um serviço de hospedagem estática com HTTPS (por exemplo, GitHub Pages ou Netlify).
+2. Abra o endereço publicado no Safari do iPhone.
+3. Toque em Compartilhar > Adicionar à Tela de Início.
+4. Confirme o nome MASTER KM.
+
+IMPORTANTE
+O pacote não está publicado na internet. A instalação PWA exige um endereço HTTPS; abrir o HTML como arquivo local não oferece a experiência completa de aplicativo instalável.
+Os dados dos campos são guardados no armazenamento local do navegador/aparelho.
+O seguro inicial de R$ 3.000/ano e as hipóteses de depreciação e vida útil dos pneus são editáveis.
+A distância do atendimento pode ser informada como total ou apenas ida, usando a opção de ida e volta.

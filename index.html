@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101923">
+<meta name="description" content="Calculadora de precificação de deslocamento da MASTER Soluções">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>MASTER KM</title>
+<style>
+:root{color-scheme:dark;--bg:#0d151e;--panel:#172330;--panel2:#202f3e;--line:#304252;--text:#f1f5f8;--muted:#a7b5c2;--blue:#4c86b8;--silver:#c5d0d9;--green:#62c69a;--warn:#f1c36d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111e2a,#0b121a 55%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:720px;margin:auto;padding:18px 16px 42px}.brand{display:flex;align-items:center;gap:12px;margin:4px 0 22px}.mark{width:48px;height:48px;border:1px solid #7893a9;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#304c63,#142331);font-weight:900;font-size:25px;color:#dce7ef}.brand b{letter-spacing:1.4px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.5px;margin-top:4px}
+h1{font-size:25px;margin:0 0 5px} .sub{color:var(--muted);margin:0 0 18px;font-size:13px}
+.card{background:rgba(23,35,48,.96);border:1px solid var(--line);border-radius:17px;padding:16px;margin:13px 0;box-shadow:0 8px 28px #0002}
+h2{font-size:15px;margin:0 0 14px;color:#dce6ed;letter-spacing:.3px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{min-width:0}.field.full{grid-column:1/-1}label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
+input{width:100%;border:1px solid #3a5063;border-radius:10px;background:#0f1a24;color:var(--text);padding:12px 11px;font-size:16px;outline:none}input:focus{border-color:#79a9d0;box-shadow:0 0 0 2px #4c86b833}
+.hint{font-size:11px;color:var(--muted);line-height:1.45;margin-top:9px}
+.result{background:linear-gradient(145deg,#1b3041,#142330);border:1px solid #45627a;border-radius:17px;padding:18px;margin:14px 0}.eyebrow{font-size:11px;letter-spacing:1.2px;color:#b7c7d4}.big{font-size:34px;font-weight:800;margin:5px 0;color:#eaf4fb}.green{color:var(--green)}.split{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #ffffff12;font-size:13px}.split:last-child{border:0}.muted{color:var(--muted)}
+button{border:0;border-radius:11px;padding:13px 15px;font-size:14px;font-weight:700;cursor:pointer}.primary{background:#467eac;color:white;width:100%;margin-top:12px}.secondary{background:#253746;color:#e0e9f0}.actions{display:flex;gap:9px;margin-top:12px}.actions button{flex:1}.table{width:100%;border-collapse:collapse;font-size:13px}.table td{padding:8px 0;border-bottom:1px solid #ffffff12}.table td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.warning{color:var(--warn);font-size:12px;line-height:1.5;margin-top:10px}.foot{text-align:center;color:#8293a1;font-size:11px;padding:18px 0}.hide{display:none}
+@media(max-width:380px){.grid{gap:9px}input{font-size:15px;padding:11px 9px}.card{padding:13px}}
+</style>
+</head>
+<body>
+<main>
+<header class="brand"><div class="mark">M</div><div><b>MASTER SOLUÇÕES</b><small>MASTER KM · PRECIFICAÇÃO DE DESLOCAMENTO</small></div></header>
+<h1>Calculadora de deslocamento</h1>
+<p class="sub">Configure os custos do veículo e obtenha sua tarifa por quilômetro.</p>
+
+<section class="card">
+<h2>01 · Utilização e combustível</h2>
+<div class="grid">
+<div class="field"><label for="monthlyKm">KM por mês</label><input id="monthlyKm" inputmode="decimal" value="800"></div>
+<div class="field"><label for="distance">Distância total do atendimento (KM)</label><input id="distance" inputmode="decimal" value="100"></div>
+<div class="field"><label for="fuelPrice">Combustível (R$/litro)</label><input id="fuelPrice" inputmode="decimal" value="7,18"></div>
+<div class="field"><label for="consumption">Consumo (KM/litro)</label><input id="consumption" inputmode="decimal" value="10"></div>
+</div>
+<p class="hint">Informe a distância total faturável. Se informar apenas a ida, ative a opção abaixo para dobrar o percurso.</p>
+<label style="display:flex;align-items:center;gap:9px;margin-top:10px;color:var(--text);font-size:13px"><input type="checkbox" id="roundTrip" checked style="width:18px;height:18px"> Distância informada é somente ida (calcular ida e volta)</label>
+</section>
+
+<section class="card">
+<h2>02 · Manutenção</h2><div class="grid">
+<div class="field"><label for="maintenanceCost">Custo por manutenção (R$)</label><input id="maintenanceCost" value="500" inputmode="decimal"></div>
+<div class="field"><label for="maintenanceInterval">Intervalo (KM)</label><input id="maintenanceInterval" value="10000" inputmode="decimal"></div>
+</div></section>
+
+<section class="card">
+<h2>03 · Despesas anuais</h2><div class="grid">
+<div class="field"><label for="annualTax">IPVA + licenciamento (R$/ano)</label><input id="annualTax" value="2300" inputmode="decimal"></div>
+<div class="field"><label for="insurance">Seguro (R$/ano)</label><input id="insurance" value="3000" inputmode="decimal"></div>
+<div class="field full"><label for="otherAnnual">Outras despesas anuais (R$)</label><input id="otherAnnual" value="0" inputmode="decimal"></div>
+</div><p class="hint">Seguro de R$ 3.000 é apenas uma provisão editável, não uma cotação. Não some novamente despesas já incluídas em IPVA + licenciamento.</p></section>
+
+<section class="card">
+<h2>04 · Pneus</h2><div class="grid">
+<div class="field"><label for="tirePrice">Preço de cada pneu (R$)</label><input id="tirePrice" value="470" inputmode="decimal"></div>
+<div class="field"><label for="tireQty">Quantidade</label><input id="tireQty" value="4" inputmode="numeric"></div>
+<div class="field"><label for="tireInstall">Instalação do conjunto (R$)</label><input id="tireInstall" value="110" inputmode="decimal"></div>
+<div class="field"><label for="tireLife">Vida útil estimada (KM)</label><input id="tireLife" value="40000" inputmode="decimal"></div>
+</div></section>
+
+<section class="card">
+<h2>05 · Depreciação</h2><div class="grid">
+<div class="field"><label for="vehicleValue">Valor atual do veículo (R$)</label><input id="vehicleValue" value="86000" inputmode="decimal"></div>
+<div class="field"><label for="depreciation">Depreciação anual (%)</label><input id="depreciation" value="10" inputmode="decimal"></div>
+</div><p class="hint">Percentual estimado aplicado ao valor atual do veículo por ano.</p></section>
+
+<section class="card">
+<h2>06 · Formação do preço</h2><div class="grid">
+<div class="field"><label for="taxRate">Impostos sobre venda (%)</label><input id="taxRate" value="5" inputmode="decimal"></div>
+<div class="field"><label for="margin">Margem desejada (%)</label><input id="margin" value="30" inputmode="decimal"></div>
+</div><p class="hint">A fórmula considera margem e impostos como percentuais do preço final: preço = custo ÷ (1 − margem − impostos).</p></section>
+
+<section class="result" aria-live="polite">
+<div class="eyebrow">CUSTO TOTAL ESTIMADO POR KM</div><div class="big" id="costPerKm">R$ 1,95</div>
+<div class="split"><span class="muted">Preço de venda calculado</span><b class="green" id="salePerKm">R$ 3,01/km</b></div>
+<div class="split"><span class="muted">Distância faturável</span><b id="billableDistance">200 km</b></div>
+<div class="split"><span class="muted">Valor do deslocamento</span><b class="green" id="tripPrice">R$ 602,77</b></div>
+<div class="warning" id="warning"></div>
+</section>
+
+<section class="card">
+<h2>Composição do custo por KM</h2><table class="table" id="breakdown"></table>
+<div class="actions"><button class="secondary" id="copy">Copiar orçamento</button><button class="secondary" id="reset">Restaurar Pulse</button></div>
+</section>
+<div class="foot">MASTER KM · Ferramenta de apoio à precificação<br>Os dados ficam salvos neste aparelho.</div>
+</main>
+<script>
+const ids=['monthlyKm','distance','fuelPrice','consumption','maintenanceCost','maintenanceInterval','annualTax','insurance','otherAnnual','tirePrice','tireQty','tireInstall','tireLife','vehicleValue','depreciation','taxRate','margin','roundTrip'];
+const defaults={monthlyKm:'800',distance:'100',fuelPrice:'7,18',consumption:'10',maintenanceCost:'500',maintenanceInterval:'10000',annualTax:'2300',insurance:'3000',otherAnnual:'0',tirePrice:'470',tireQty:'4',tireInstall:'110',tireLife:'40000',vehicleValue:'86000',depreciation:'10',taxRate:'5',margin:'30',roundTrip:true};
+const $=id=>document.getElementById(id);
+function n(id){let x=String($(id).value).trim().replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');let v=Number(x);return Number.isFinite(v)?Math.max(0,v):0}
+function money(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function fmt(v){return money(v)+'/km'}
+function calculate(){
+ const annualKm=n('monthlyKm')*12, cons=n('consumption'), mi=n('maintenanceInterval'), tl=n('tireLife');
+ const rows=[
+ ['Combustível',cons>0?n('fuelPrice')/cons:0],
+ ['Manutenção',mi>0?n('maintenanceCost')/mi:0],
+ ['IPVA + licenciamento',annualKm>0?n('annualTax')/annualKm:0],
+ ['Seguro',annualKm>0?n('insurance')/annualKm:0],
+ ['Pneus + instalação',tl>0?(n('tirePrice')*n('tireQty')+n('tireInstall'))/tl:0],
+ ['Depreciação',annualKm>0?n('vehicleValue')*n('depreciation')/100/annualKm:0],
+ ['Outras despesas anuais',annualKm>0?n('otherAnnual')/annualKm:0]
+ ];
+ const cost=rows.reduce((s,r)=>s+r[1],0), divisor=1-(n('taxRate')+n('margin'))/100;
+ const valid=annualKm>0&&cons>0&&mi>0&&tl>0&&divisor>0;
+ const price=valid?cost/divisor:0;
+ const distance=n('distance')*( $('roundTrip').checked?2:1);
+ $('costPerKm').textContent=money(cost);
+ $('salePerKm').textContent=valid?fmt(price):'—';
+ $('billableDistance').textContent=distance.toLocaleString('pt-BR')+' km';
+ $('tripPrice').textContent=valid?money(price*distance):'—';
+ $('warning').textContent=valid?'Estimativa baseada nos parâmetros informados. Não inclui hora técnica do profissional, pedágios ou estacionamento, salvo se lançados em outras despesas.':'Verifique os campos: quilometragem, consumo, intervalos e margem + impostos (que deve ser inferior a 100%).';
+ $('breakdown').innerHTML=rows.map(([name,val])=>`<tr><td>${name}</td><td>${money(val)}</td></tr>`).join('')+`<tr><td><b>Custo total</b></td><td><b>${money(cost)}</b></td></tr>`;
+ window.lastQuote={valid,cost,price,distance,total:price*distance};
+}
+ids.forEach(id=>{let el=$(id);let saved=localStorage.getItem('masterkm_'+id);if(saved!==null){if(el.type==='checkbox')el.checked=saved==='true';else el.value=saved;}el.addEventListener('input',()=>{localStorage.setItem('masterkm_'+id,el.type==='checkbox'?String(el.checked):el.value);calculate()});});
+$('reset').addEventListener('click',()=>{if(!confirm('Restaurar os parâmetros iniciais do Fiat Pulse?'))return;ids.forEach(id=>{let el=$(id);if(el.type==='checkbox')el.checked=defaults[id];else el.value=defaults[id];localStorage.setItem('masterkm_'+id,el.type==='checkbox'?String(el.checked):el.value)});calculate()});
+$('copy').addEventListener('click',async()=>{calculate();let q=window.lastQuote;if(!q.valid)return;let text=`MASTER SOLUÇÕES — DESLOCAMENTO\nTarifa: ${money(q.price)}/km\nDistância faturável: ${q.distance} km\nTotal do deslocamento: ${money(q.total)}\n(Valor calculado conforme os parâmetros atuais.)`;try{await navigator.clipboard.writeText(text);$('copy').textContent='Copiado!';setTimeout(()=>$('copy').textContent='Copiar orçamento',1800)}catch(e){alert(text)}});
+calculate();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
